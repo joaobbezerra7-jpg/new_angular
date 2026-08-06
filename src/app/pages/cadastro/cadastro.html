@@ -1,51 +1,38 @@
-<h1>Cadastro de Cliente</h1>
+<div class="container">
 
-<form [formGroup]="formulario" (ngSubmit)="salvar()">
-
-  <label>Nome:</label>
+  <h1>Cadastro de Cliente</h1>
+  
+  <form [formGroup]="formulario" (ngSubmit)="salvar()">
+  
   <input 
-    type="text"
-    formControlName="nome">
-
-  <br>
-
-  <label>Email:</label>
+  placeholder="Nome"
+  formControlName="nome">
+  
   <input 
-    type="email"
-    formControlName="email">
-
-  <br>
-
-  <label>CPF:</label>
+  placeholder="Email"
+  formControlName="email" type="email">
+  
   <input 
-    type="text"
-    formControlName="cpf">
-
-  <br>
-
-  <label>Data de nascimento:</label>
+  placeholder="CPF"
+  formControlName="cpf" type="number">
+  
   <input 
-    type="date"
-    formControlName="dataNascimento">
-
-  <br>
-
-  <label>UF:</label>
+  type="date"
+  formControlName="dataNascimento">
+  
   <input 
-    type="text"
-    formControlName="uf">
-
-  <br>
-
-  <label>Município:</label>
+  placeholder="UF"
+  formControlName="uf">
+  
   <input 
-    type="text"
-    formControlName="municipio">
-
-  <br><br>
-
+  placeholder="Município"
+  formControlName="municipio">
+  
+  
   <button type="submit">
-    Salvar
+  Salvar
   </button>
-
-</form>
+  
+  </form>
+  
+  </div>

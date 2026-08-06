@@ -12,7 +12,12 @@ export class Cadastro {
 
   formulario: FormGroup;
 
-  constructor(private fb: FormBuilder, private clienteService: ClienteService) {
+  indiceEdicao: number | null = null;
+
+  constructor(
+    private fb: FormBuilder,
+    private clienteService: ClienteService
+  ) {
 
     this.formulario = this.fb.group({
 
@@ -30,14 +35,42 @@ export class Cadastro {
 
     });
 
+    // VERIFICA SE ESTÁ EDITANDO UM CLIENTE
+    const indice = this.clienteService.obterIndiceEdicao();
+
+    if (indice !== null) {
+
+      const cliente = this.clienteService.buscarCliente(indice);
+
+      this.indiceEdicao = indice;
+
+      this.formulario.patchValue(cliente);
+
+    }
+
   }
 
   salvar() {
 
-    this.clienteService.adicionarCliente(this.formulario.value);
+    if (this.indiceEdicao === null) {
 
-    console.log("salvo");
-    
+      this.clienteService.adicionarCliente(this.formulario.value);
+
+      console.log("Cliente cadastrado!");
+      this.formulario.reset();
+
+    } else {
+
+      this.clienteService.editarCliente(
+        this.indiceEdicao,
+        this.formulario.value
+      );
+
+      console.log("Cliente editado!");
+
+      this.indiceEdicao = null;
+
+    }
 
   }
 

@@ -1,0 +1,48 @@
+nav {
+    width: 100%;
+  
+    background: #2563eb;
+  
+    padding: 15px 30px;
+  
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+  
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
+  
+  
+  a {
+  
+    color: white;
+  
+    text-decoration: none;
+  
+    font-size: 17px;
+  
+    font-weight: 500;
+  
+    padding: 8px 15px;
+  
+    border-radius: 8px;
+  
+    transition: 0.3s;
+  
+  }
+  
+  
+  a:hover {
+  
+    background: rgba(255,255,255,0.2);
+  
+  }
+  
+  
+  a.active {
+  
+    background: white;
+  
+    color: #2563eb;
+  
+  }
